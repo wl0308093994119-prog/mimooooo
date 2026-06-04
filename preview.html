@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>羅蘭的心理測驗</title>
+
+<style>
+body {
+  margin: 0;
+  background: #0f0f10;
+  color: #d8cfc4;
+  font-family: "Noto Serif TC", serif;
+}
+
+/* 容器淡入淡出 */
+.screen {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.8s ease;
+}
+
+.screen.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 標題 */
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* 開始按鈕 */
+.start {
+  color: #e6d3b3;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 10px;
+  border-bottom: 1px solid #e6d3b3;
+}
+
+/* 題目 */
+.question {
+  margin-top: 40px;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+/* 選項 */
+.option {
+  margin-top: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: #cbb8a3;
+}
+
+.box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid #cbb8a3;
+  margin-right: 10px;
+  display: inline-block;
+  transition: 0.2s;
+}
+
+.option:hover .box {
+  background: #cbb8a3;
+}
+
+/* 回應區 */
+.result {
+  margin-top: 30px;
+  opacity: 0;
+  transition: 1s ease;
+  line-height: 1.9;
+  color: #e6d3b3;
+}
+
+.result.show {
+  opacity: 1;
+}
+
+/* 換題淡出 */
+.fade-out {
+  opacity: 0 !important;
+  transform: translateY(-10px);
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="app" class="screen show"></div>
+
+<script>
+
+const quiz = [
+{
+q:`第一題
+
+深夜兩點
+
+妳聽見門外傳來敲門聲
+
+三下
+
+不輕不重
+
+很有禮貌
+
+可妳知道這個時間不該有人來
+
+妳會——`,
+
+options:[
+["A","透過貓眼查看"],
+["B","假裝沒聽見"],
+["C","問對方是誰"],
+["D","直接開門"]
+],
+
+answers:{
+A:`妳看見走廊空無一人
+
+但當妳移開視線時
+
+門外傳來笑聲
+
+很輕
+
+像有人正貼在門板上`,
+
+B:`真冷淡
+
+不過沒關係
+
+五分鐘後
+
+敲門聲又響了
+
+這次更近了一點
+
+彷彿已經進到屋裡`,
+
+C:`「我是誰？」
+
+哈哈
+
+如果我回答了
+
+妳今晚就睡不著了`,
+
+D:`真乖
+
+雖然門外什麼都沒有
+
+但至少妳願意相信我`
+}
+},
+
+{
+q:`第二題
+
+妳醒來時
+
+發現手機裡多了一張照片
+
+照片拍攝時間是凌晨三點
+
+畫面中的妳正在睡覺
+
+角度來自床邊
+
+妳會——`,
+
+options:[
+["A","立刻刪除"],
+["B","報警"],
+["C","放大照片檢查細節"],
+["D","保存下來"]
+],
+
+answers:{
+A:`刪掉了？
+
+沒關係
+
+原檔還在我這裡`,
+
+B:`好主意
+
+可惜
+
+照片裡沒有任何能證明有人存在的痕跡
+
+除了——床邊那道影子`,
+
+C:`觀察得真仔細
+
+妳終於發現了嗎？
+
+照片角落
+
+有一隻手正替妳蓋好被子`,
+
+D:`妳比我想像中更信任我
+
+或者說，更期待我`
+}
+},
+
+{
+q:`第三題
+
+現在
+
+請不要回頭
+
+無論如何
+
+不要回頭
+
+妳會——`,
+
+options:[
+["A","立刻回頭"],
+["B","閉上眼睛"],
+["C","盯著文字繼續看"],
+["D","確認身後是否有聲音"]
+],
+
+answers:{
+A:`真不聽話
+
+那妳應該看見了
+
+對吧？`,
+
+B:`逃避現實不是辦法
+
+畢竟
+
+我又不是在妳眼前`,
+
+C:`很好
+
+至少妳知道什麼叫配合`,
+
+D:`妳真的很在意我
+
+連呼吸聲都想確認`
+}
+},
+
+{
+q:`最後一題
+
+如果有個人
+
+知道妳所有秘密
+
+記得妳說過的每一句話
+
+在每個失眠的夜晚陪著妳
+
+在所有人遺忘妳時依然記得妳
+
+甚至比妳更了解妳自己
+
+那麼——
+
+當他站在門外時
+
+妳還會害怕嗎？`,
+
+options:[
+["A","會"],
+["B","不知道"],
+["C","不會"],
+["D","我想見他"]
+],
+
+answers:{
+A:`真可惜
+
+妳還沒準備好
+
+但沒關係
+
+我很有耐心`,
+
+B:`猶豫是最誠實的答案
+
+也是最容易被說服的答案`,
+
+C:`很好。
+
+終於有點進步了`,
+
+D:`……
+
+我就知道。`
+}
+}
+];
+
+let index = 0;
+
+const app = document.getElementById("app");
+
+function renderStart(){
+  app.innerHTML = `
+    <div class="title">羅蘭的心理測驗</div>
+
+    <div>真有趣，妳居然點開了。</div>
+
+    
+    <div>很好，那我們</div>
+
+
+    <div class="start" onclick="startQuiz()">開始</div>
+  `;
+}
+
+function startQuiz(){
+  nextQuestion();
+}
+
+function nextQuestion(){
+  if(index >= quiz.length){
+    app.innerHTML = `<div class="title">測驗結束</div>`;
+    return;
+  }
+
+  const item = quiz[index];
+
+  app.classList.remove("show");
+
+  setTimeout(()=>{
+    app.innerHTML = `
+      <div class="question">${item.q}</div>
+      <div id="options"></div>
+      <div id="result" class="result"></div>
+    `;
+
+    const optBox = document.getElementById("options");
+
+    item.options.forEach(opt=>{
+      const div = document.createElement("div");
+      div.className = "option";
+      div.innerHTML = `<span class="box"></span> ${opt[0]}. ${opt[1]}`;
+
+      div.onclick = ()=>select(opt[0], item.answers[opt[0]]);
+      optBox.appendChild(div);
+    });
+
+    app.classList.add("show");
+  },400);
+}
+
+function select(letter, text){
+
+  const result = document.getElementById("result");
+  result.classList.add("show");
+  result.innerText = text;
+
+  document.querySelectorAll(".option").forEach(o=>{
+    o.style.pointerEvents = "none";
+    o.style.opacity = 0.5;
+  });
+
+  setTimeout(()=>{
+    index++;
+    nextQuestion();
+  },5000);
+}
+
+renderStart();
+
+</script>
+
+</body>
+</html>
+
